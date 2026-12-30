@@ -23,6 +23,7 @@ async function moKho() {
     BUOI = s.docs.map(d => ({ ...d.data(), id: d.id })).filter(b => b.mon && b.ngay).sort((a, b) => b.ngay.localeCompare(a.ngay) || b.id.localeCompare(a.id));
     LAM_MOI();
   }, () => { clearTimeout(cham); TRANG_THAI = 'mat'; LAM_MOI(); });
+  KHO.collection('lich').limit(1000).onSnapshot(s => { LICH = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); LAM_MOI(); }, () => { TRANG_THAI = 'mat'; LAM_MOI(); });
 }
 const thongBao = () => ({ 'dang-mo': 'Đang mở ghi chú…', cham: 'Kết nối đang chậm, danh sách có thể chưa đủ.', 'khong-co': 'Không mở được nơi lưu ghi chú. Hãy đăng nhập Claude bằng tài khoản của bạn rồi tải lại trang.', mat: 'Mất kết nối với nơi lưu ghi chú. Hãy tải lại trang.' })[TRANG_THAI] || '';
 

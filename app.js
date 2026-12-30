@@ -71,9 +71,9 @@ function mo(e) {
   LAM_MOI = dienSo;
   const vt = v.startsWith('mon-') && timMon(v.slice(4));
   const h = HOC_KY.find(x => 'hoc-ky-' + x.so === v);
-  vt ? trangMon(...vt) : h ? hocKy(h) : v === 'luat-moi' ? luatMoi() : v === 'nguon' ? nguon() : v === 'nhat-ky' ? nhatKy() : trangChu();
-  document.title = (vt ? vt[1].ten + ' | ' : h ? `Học kỳ ${h.so} | ` : v === 'luat-moi' ? 'Luật mới | ' : v === 'nguon' ? 'Nguồn tài liệu | ' : v === 'nhat-ky' ? 'Nhật ký học | ' : '') + 'Học Luật theo học kỳ';
-  document.querySelectorAll('.pill nav a').forEach(a => a.dataset.v === (['luat-moi', 'nguon', 'nhat-ky'].includes(v) ? v : 'home') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  vt ? trangMon(...vt) : h ? hocKy(h) : v === 'luat-moi' ? luatMoi() : v === 'nguon' ? nguon() : v === 'nhat-ky' ? nhatKy() : v === 'lich' ? trangLich() : trangChu();
+  document.title = (vt ? vt[1].ten + ' | ' : h ? `Học kỳ ${h.so} | ` : v === 'luat-moi' ? 'Luật mới | ' : v === 'nguon' ? 'Nguồn tài liệu | ' : v === 'nhat-ky' ? 'Nhật ký học | ' : v === 'lich' ? 'Lịch học | ' : '') + 'Học Luật theo học kỳ';
+  document.querySelectorAll('.pill nav a').forEach(a => a.dataset.v === (['luat-moi', 'nguon', 'nhat-ky', 'lich'].includes(v) ? v : 'home') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   LAM_MOI(); scrollTo(0, 0);
   if (e) main.focus({ preventScroll: true });
 }
