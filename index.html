@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23213f9a'/%3E%3Cpath d='M9 8h4v12h10v4H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=540d51f0">
 </head>
 <body>
 <a class="skip" href="#noi-dung">Bỏ qua menu</a>
@@ -22,8 +22,15 @@
   <p>Trang tự học cá nhân, không phải trang chính thức của Trường Đại học Lạc Hồng. Nội dung luật cập nhật đến 30/12/2026, cần kiểm tra lại hiệu lực trước khi trích dẫn.</p>
   <p>HLU là giáo trình Trường Đại học Luật Hà Nội, ULAW là giáo trình Trường Đại học Luật TP.HCM. Sách có dấu * là gợi ý, chưa đối chiếu với danh mục thư viện nào. Luôn ưu tiên đề cương của giảng viên.</p>
 </div></footer>
-<script src="data.js"></script>
-<script src="ghi-chu-app.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=540d51f0"></script>
+<script src="ghi-chu-app.js?v=540d51f0"></script>
+<script src="app.js?v=540d51f0"></script>
+<script>
+/* Nếu trang không dựng được (thường do tệp cũ còn trong bộ nhớ đệm), tự tải lại một lần bằng địa chỉ mới */
+if (!document.querySelector('main h1')) {
+  if (!/[?&]t=/.test(location.search)) location.replace(location.pathname + '?t=' + Date.now() + location.hash);
+  else document.querySelector('main').innerHTML = '<p class="w" style="padding-top:120px">Trang chưa tải được. Hãy nhấn Ctrl + F5 để tải lại.</p>';
+}
+</script>
 </body>
 </html>
