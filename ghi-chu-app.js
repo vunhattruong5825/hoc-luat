@@ -52,15 +52,15 @@ const dau = ds => JSON.stringify([ds, [...DANG], [...LOI], TRANG_THAI]);
 function trangMon(h, m) {
   const ma = slug(m.ten), khoa = 'nhap-' + ma, n = nho.doc(khoa) || {};
   main.innerHTML = `<header class="top"><div class="w"><a class="ve" href="#hoc-ky-${h.so}">Học kỳ ${h.so}</a><h1>${m.ten}</h1><p>${lk(m.nam)}</p></div></header>
-<div class="w hai"><div><form id="nhap" class="nhap"><h2 id="tdn"></h2>
+<div class="w"><div class="o-ghi"><form id="nhap" class="nhap"><h2 id="tdn"></h2>
 <div class="hang"><label for="f-ngay">Ngày học<input id="f-ngay" type="date" required></label><label for="f-bai">Tên bài<input id="f-bai" type="text" maxlength="200" placeholder="Ví dụ: Chương 1, khái niệm" autocomplete="off"></label></div>
-<label for="f-nd">Nội dung buổi học<textarea id="f-nd" rows="9" placeholder="Gõ hoặc dán bài ghi vào đây"></textarea></label>
+<label for="f-nd" class="l-nd">Nội dung buổi học<textarea id="f-nd" rows="9" placeholder="Gõ hoặc dán bài ghi vào đây"></textarea></label>
 <div class="nut"><button class="chinh" type="submit">Lưu và tóm tắt</button><button type="button" id="b-luu">Chỉ lưu</button><label class="anh" for="f-anh">Đọc chữ từ ảnh vở<input id="f-anh" class="vh" type="file" accept="image/*" multiple></label><button type="button" id="b-huy" hidden>Hủy sửa</button></div>
 <p id="tt" class="mo" role="status"></p></form>
-<section class="hd" id="hd"><h2>Hỏi Claude về môn này</h2><p class="mo">Claude đọc được bài bạn đang ghi và các buổi đã lưu của môn.</p>
-<div id="h-ds" class="h-ds"></div><form id="h-form"><p id="h-ve" class="h-ve" hidden></p><label class="vh" for="h-o">Câu hỏi của bạn</label><textarea id="h-o" rows="3" maxlength="8000" placeholder="Ví dụ: Cho mình một ví dụ dễ hiểu về phần này"></textarea>
-<div class="nut"><button class="chinh" type="submit" id="h-gui">Gửi</button><button type="button" id="h-dung" hidden>Dừng</button><label class="h-web" for="h-web" hidden><input type="checkbox" id="h-web">Tra cứu trên web</label></div><p id="h-tt" class="mo" role="status"></p></form></section>
-<h2 class="cb">Các buổi đã học</h2><div id="ds"></div></div>
+<section class="hd" id="hd"><h2>Hỏi Claude</h2><p class="mo">Claude đọc được bài bạn đang ghi và các buổi đã lưu của môn này.</p>
+<div id="h-ds" class="h-ds"></div><form id="h-form"><p id="h-ve" class="h-ve" hidden></p><label class="vh" for="h-o">Câu hỏi của bạn</label><textarea id="h-o" rows="2" maxlength="8000" placeholder="Ví dụ: Cho mình một ví dụ dễ hiểu về phần này"></textarea>
+<div class="nut"><button class="chinh" type="submit" id="h-gui">Gửi</button><button type="button" id="h-dung" hidden>Dừng</button><label class="h-web" for="h-web" hidden><input type="checkbox" id="h-web">Tra cứu trên web</label></div><p id="h-tt" class="mo" role="status"></p></form></section></div></div>
+<div class="w hai"><div><h2 class="cb">Các buổi đã học</h2><div id="ds"></div></div>
 <aside>${m.vb ? `<h2>Văn bản luật</h2><div>${dong(m.vb)}</div>` : ''}${m.gt ? `<h2>Tài liệu</h2><div>${dong(m.gt)}</div>` : ''}</aside></div>`;
   const f = $('#nhap'), F = { ngay: $('#f-ngay'), bai: $('#f-bai'), noiDung: $('#f-nd') }, tt = $('#tt');
   let id = null, ban = false;
@@ -103,7 +103,7 @@ function trangMon(h, m) {
   };
 
   $('#ds').onclick = nutBuoi(b => { dat(b); giuNhap(); tt.textContent = ''; f.scrollIntoView(); F.noiDung.focus({ preventScroll: true }); });
-  const veHoi = khungHoi(ma, m, F, t => { F.noiDung.value = [F.noiDung.value.trim(), t].filter(Boolean).join('\n\n'); giuNhap(); tt.textContent = 'Đã chép câu trả lời vào bài ghi. Nhớ bấm lưu.'; f.scrollIntoView(); });
+  const veHoi = khungHoi(ma, m, F, t => { F.noiDung.value = [F.noiDung.value.trim(), t].filter(Boolean).join('\n\n'); giuNhap(); tt.textContent = 'Đã chép câu trả lời vào bài ghi. Nhớ bấm lưu.'; f.scrollIntoView({ block: 'nearest' }); });
   LAM_MOI = () => { veHoi(); const ds = cua(ma); ve($('#ds'), mo => ds.length ? (thongBao() ? `<p class="mo">${thongBao()}</p>` : '') + ds.map((b, i) => buoi(b, ngay(b.ngay), mo ? mo.has(b.id) || DANG.has(b.id) : !i)).join('') : `<p class="mo">${thongBao() || 'Chưa có buổi học nào. Buổi đầu tiên bạn lưu sẽ hiện ở đây.'}</p>`, dau(ds)); };
 }
 
@@ -112,7 +112,7 @@ const nutBuoi = sua => async e => {
   const n = e.target.closest('button[data-lam]'), o = n?.closest('.gc'), b = o && BUOI.find(x => x.id === o.dataset.id);
   if (!b) return;
   if (n.dataset.lam === 'sua') return sua(b);
-  if (n.dataset.lam === 'hoi') { HOI_VE = b.id; if ($('#hd')) { LAM_MOI(); $('#hd').scrollIntoView(); $('#h-o').focus({ preventScroll: true }); } else location.hash = 'mon-' + b.mon; return; }
+  if (n.dataset.lam === 'hoi') { HOI_VE = b.id; if ($('#hd')) { LAM_MOI(); $('#hd').scrollIntoView({ block: 'nearest' }); $('#h-o').focus({ preventScroll: true }); } else location.hash = 'mon-' + b.mon; return; }
   if (n.dataset.lam === 'tom') return tomTat(b, timMon(b.mon)?.[1]);
   if (!n.dataset.chac) { n.dataset.chac = 1; n.textContent = 'Bấm lần nữa để xóa'; setTimeout(() => { delete n.dataset.chac; n.textContent = 'Xóa'; }, 4000); return; }
   n.disabled = true;
