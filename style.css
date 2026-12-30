@@ -79,6 +79,8 @@ textarea{resize:vertical;min-height:180px}
 .nut .chinh{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}.nut .chinh:hover{color:#fff;filter:brightness(1.15)}
 #tt:not(:empty){margin-top:12px}.goc{white-space:pre-wrap}.loi{color:light-dark(#b3261e,#ffb4ab)}
 aside h2{font-size:17px;margin-bottom:8px}aside div+h2{margin-top:28px}aside ul{list-style:none;padding:0}aside li+li{margin-top:8px}aside{font-size:15px}
+/* tài liệu trích dẫn */
+.trich{margin:0;padding-left:18px;font-size:15px;overflow-wrap:anywhere}.trich li+li{margin-top:12px}.trich+.mo{margin-top:14px;font-size:14px}.tl summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--blue)}
 /* hỏi đáp */
 .o-ghi{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-top:36px;background:var(--soft);border-radius:18px;scroll-margin-top:90px}.o-ghi .nhap{display:flex;flex-direction:column;min-height:640px;background:none}.o-ghi .l-nd{flex:1;display:flex!important;flex-direction:column}#f-nd{flex:1}.hai .cb{margin-top:0}
 .hd{display:flex;flex-direction:column;height:0;min-height:100%;padding:24px;border-left:1px solid var(--line);scroll-margin-top:90px}.hd h2{font-size:21px}

@@ -16,7 +16,7 @@ const dong = s => { const a = s.split('; '); return a.length > 1 ? '<ul>' + a.ma
 function mon(h, m, ghiKy) {
   return `<article class="mon"><div><h3><a href="${adr(m)}">${m.ten}</a></h3>
 ${ghiKy ? `<a class="tag" href="#hoc-ky-${h.so}">Học kỳ ${h.so}</a>` : ''}<span class="tag">${tin(m)}</span>${m.chinh ? '<span class="tag k">Nên dồn sức</span>' : ''}${m.nenChon ? '<span class="tag k">Gợi ý chọn</span>' : ''}</div>
-<dl><dt>Cần nắm</dt><dd>${lk(m.nam)}</dd>${m.vb ? `<dt>Văn bản</dt><dd>${dong(m.vb)}</dd>` : ''}${m.gt ? `<dt>Tài liệu</dt><dd>${dong(m.gt)}</dd>` : ''}<dt>Ghi chú học</dt><dd><a href="${adr(m)}">Mở trang ghi chú</a> ${dem(m)}</dd></dl></article>`;
+<dl><dt>Cần nắm</dt><dd>${lk(m.nam)}</dd>${m.vb ? `<dt>Văn bản</dt><dd>${dong(m.vb)}</dd>` : ''}${m.gt || TRICH[m.ten] ? `<dt>Tài liệu</dt><dd>${m.gt ? dong(m.gt) : ''}${TRICH[m.ten] ? `<details class="tl"><summary>Tài liệu trích dẫn và link</summary>${veTrich(m)}</details>` : ''}</dd>` : ''}<dt>Ghi chú học</dt><dd><a href="${adr(m)}">Mở trang ghi chú</a> ${dem(m)}</dd></dl></article>`;
 }
 const theoNhom = (h, f) => { let g = ''; return h.mon.map(m => { const n = nhom(h, m), dau = n && n !== g; g = n; return f(m, dau ? n : ''); }).join(''); };
 
@@ -32,7 +32,7 @@ function trangChu() {
     if (!k.length) { $('#kq').innerHTML = dsKy; $('#so').textContent = ''; dienSo(); return; }
     const r = [];
     HOC_KY.forEach(h => h.mon.forEach(m => {
-      const t = bo(m.ten), all = bo([m.ten, m.nam, m.vb, m.gt, ...chuGhi(m)].filter(Boolean).map(plain).join(' '));
+      const t = bo(m.ten), all = bo([m.ten, m.nam, m.vb, m.gt, ...chuTrich(m), ...chuGhi(m)].filter(Boolean).map(plain).join(' '));
       if (k.every(x => all.includes(x))) r.push([k.every(x => t.includes(x)) ? 0 : 1, h, m]);
     }));
     r.sort((a, b) => a[0] - b[0]);

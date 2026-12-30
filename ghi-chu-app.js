@@ -61,7 +61,7 @@ function trangMon(h, m) {
 <div id="h-ds" class="h-ds"></div><form id="h-form"><p id="h-ve" class="h-ve" hidden></p><label class="vh" for="h-o">Câu hỏi của bạn</label><textarea id="h-o" rows="2" maxlength="8000" placeholder="Ví dụ: Cho mình một ví dụ dễ hiểu về phần này"></textarea>
 <div class="nut"><button class="chinh" type="submit" id="h-gui">Gửi</button><button type="button" id="h-dung" hidden>Dừng</button><label class="h-web" for="h-web" hidden><input type="checkbox" id="h-web">Tra cứu trên web</label></div><p id="h-tt" class="mo" role="status"></p></form></section></div></div>
 <div class="w hai"><div><h2 class="cb">Các buổi đã học</h2><div id="ds"></div></div>
-<aside>${m.vb ? `<h2>Văn bản luật</h2><div>${dong(m.vb)}</div>` : ''}${m.gt ? `<h2>Tài liệu</h2><div>${dong(m.gt)}</div>` : ''}</aside></div>`;
+<aside>${m.vb ? `<h2>Văn bản luật</h2><div>${dong(m.vb)}</div>` : ''}${m.gt || TRICH[m.ten] ? `<h2>Tài liệu</h2><div>${veTrich(m)}</div>` : ''}</aside></div>`;
   const f = $('#nhap'), F = { ngay: $('#f-ngay'), bai: $('#f-bai'), noiDung: $('#f-nd') }, tt = $('#tt');
   let id = null, ban = false;
   const dat = (x = {}) => { id = x.id || null; F.ngay.value = x.ngay || homNay(); F.bai.value = x.bai || ''; F.noiDung.value = x.noiDung || ''; $('#tdn').textContent = id ? 'Sửa buổi học' : 'Thêm buổi học'; $('#b-huy').hidden = !id; };
@@ -214,11 +214,13 @@ function loiDan(ma, m, F, b, web) {
 Môn: ${m.ten}
 Cần nắm: ${plain(m.nam)}
 Văn bản luật đang dùng: ${m.vb ? plain(m.vb) : 'không có'}
+Tài liệu trích dẫn trên trang: ${chuTrich(m).join('; ') || 'chưa có'}
 Hôm nay: ${homNay()}
 
 Quy tắc:
 - Dựa vào bài ghi trước. Khi dùng kiến thức ngoài bài ghi, nói rõ là ngoài bài ghi.
 - ${web ? 'Khi hỏi về quy định hiện hành, hãy tra cứu trên web, ưu tiên nguồn nhà nước, và không đưa thông tin cá nhân trong bài ghi vào từ khóa tìm.' : 'Bạn không tra cứu được trên web lúc này.'} Không đoán số điều luật. Chỗ không chắc hoặc luật có thể đã đổi thì nói rõ và nhắc người học đối chiếu văn bản gốc.
+- Khi người học cần tài liệu tham khảo, ưu tiên tài liệu trích dẫn trên trang. Không tự nghĩ ra tên sách, tác giả, năm hay số trang.
 - Nếu bài ghi có chỗ sai, chỉ ra nhẹ nhàng.
 - Với bài tập hoặc tiểu luận, giúp hiểu cách làm và gợi ý hướng, để người học tự viết.
 - Viết chữ thường, chia đoạn ngắn, gạch đầu dòng bằng "- ". Không dùng bảng hay tiêu đề.
